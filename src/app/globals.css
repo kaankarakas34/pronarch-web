@@ -1,0 +1,397 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  @keyframes marquee {
+  from {
+    transform: translateX(0);
+    }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+    }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+}
+
+
+/* ---------- Phronarch marka sistemi (Brand Kit v1 + v2) ---------- */
+:root {
+  --ph-obsidian: #171919;
+  --ph-dark-stone: #424747;
+  --ph-natural-gray: #818780;
+  --ph-light-stone: #C3C5BC;
+  --ph-marble: #ECECE4;
+  --ph-pella-red: #94443A;
+
+  --background: #171919;
+  --foreground: #ECECE4;
+  --card: #424747;
+  --card-foreground: #ECECE4;
+  --popover: #171919;
+  --popover-foreground: #ECECE4;
+  --primary: #94443A;
+  --primary-foreground: #ECECE4;
+  --secondary: #424747;
+  --secondary-foreground: #ECECE4;
+  --muted: #424747;
+  --muted-foreground: #C3C5BC;
+  --accent: #424747;
+  --accent-foreground: #ECECE4;
+  --destructive: #94443A;
+  --border: rgba(236, 236, 228, 0.18);
+  --input: rgba(236, 236, 228, 0.25);
+  --ring: #C3C5BC;
+  --radius: 0.25rem;
+}
+
+@theme inline {
+  --color-obsidian: var(--ph-obsidian);
+  --color-stone-dark: var(--ph-dark-stone);
+  --color-sage: var(--ph-natural-gray);
+  --color-stone-light: var(--ph-light-stone);
+  --color-marble: var(--ph-marble);
+  --color-pella: var(--ph-pella-red);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-tint: var(--tint);
+  --font-display: var(--font-cinzel), "Cinzel", serif;
+  --font-body: var(--font-body-sans), "Source Sans 3", var(--font-gfs), "GFS Neohellenic", system-ui, sans-serif;
+}
+
+/* Ton sistemi: her bölüm kendi zeminini ve metin renklerini taşır */
+[data-tone="dark"] {
+  --surface: #171919;
+  --ink: #ECECE4;
+  --ink-2: #C3C5BC;
+  --line: rgba(236, 236, 228, 0.2);
+  --tint: rgba(236, 236, 228, 0.04);
+  background: var(--surface);
+  color: var(--ink);
+}
+[data-tone="light"] {
+  --surface: #ECECE4;
+  --ink: #171919;
+  --ink-2: #424747;
+  --line: rgba(23, 25, 25, 0.22);
+  --tint: rgba(23, 25, 25, 0.04);
+  background: var(--surface);
+  color: var(--ink);
+}
+[data-tone="stone"] {
+  --surface: #C3C5BC;
+  --ink: #171919;
+  --ink-2: #2f3434;
+  --line: rgba(23, 25, 25, 0.28);
+  --tint: rgba(23, 25, 25, 0.05);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-obsidian text-marble font-body;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--ph-pella-red); color: var(--ph-marble); }
+  :focus-visible { outline: 2px solid var(--ph-pella-red); outline-offset: 3px; }
+  [data-tone="dark"] :focus-visible { outline-color: var(--ph-light-stone); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Altıgen Maiandros zemin: logo çevresinde güvenli alan bırakan maske */
+.hex-field {
+  background-image: url("/brand/desen/altigen-mozaik_tekrar-karosu.svg");
+  background-size: 624px auto;
+  opacity: 0.09;
+  -webkit-mask-image: radial-gradient(ellipse 34% 52% at 74% 50%, transparent 0 55%, #000 100%), linear-gradient(to bottom, #000 0, #000 70%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(ellipse 34% 52% at 74% 50%, transparent 0 55%, #000 100%), linear-gradient(to bottom, #000 0, #000 70%, transparent 100%);
+  mask-composite: intersect;
+}
+@media (max-width: 1023px) {
+  .hex-field {
+    opacity: 0.07;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, transparent 85%);
+    mask-image: linear-gradient(to bottom, #000 0, transparent 85%);
+  }
+}
+.hex-field-soft {
+  background-image: url("/brand/desen/altigen-mozaik_tekrar-karosu.svg");
+  background-size: 624px auto;
+  opacity: 0.07;
+}
+
+/* ---------- Bölüm geçiş şeridi (Seam) ---------- */
+/* Şerit alttaki bölümün zeminindedir; desen alttaki bölümün metin rengine (zıt tona) çizilir.
+   Üstte ve altta ince çizgi, ortada Maiandros: marka kitindeki çerçeveli şerit. */
+.seam {
+  --seam-h: 72px;
+  --band-h: 44px;
+  position: relative;
+  height: var(--seam-h);
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .seam { --seam-h: 96px; --band-h: 60px; }
+}
+.seam-band-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc((var(--seam-h) - var(--band-h)) / 2 + 6px);
+  height: var(--band-h);
+  /* Desenin kendi gölgesi: şerit zemine hafifçe oturur */
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.22));
+}
+.seam-band {
+  width: 100%;
+  height: 100%;
+  background-color: var(--ink);
+  opacity: 0.62;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='44' viewBox='0 0 48 44'%3E%3Cpath d='M0 1.5H48M0 42.5H48' stroke='%23000' stroke-width='2.5' fill='none'/%3E%3Cpath transform='translate(4 7)' d='M0 26H40V2H5V20H31V9H14V14H23' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='square'/%3E%3C/svg%3E") repeat-x center / auto 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='44' viewBox='0 0 48 44'%3E%3Cpath d='M0 1.5H48M0 42.5H48' stroke='%23000' stroke-width='2.5' fill='none'/%3E%3Cpath transform='translate(4 7)' d='M0 26H40V2H5V20H31V9H14V14H23' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='square'/%3E%3C/svg%3E") repeat-x center / auto 100%;
+}
+/* Üstteki bölümün alttaki bölümün üzerinde durması: yumuşak gölge */
+.seam-shadow {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 56px;
+  background: linear-gradient(
+    to bottom,
+    rgba(8, 9, 9, 0.34) 0%,
+    rgba(8, 9, 9, 0.16) 35%,
+    rgba(8, 9, 9, 0.05) 70%,
+    transparent 100%
+  );
+}
+/* Aynı tonlu iki bölüm arasında gölge yok, yalnızca şerit */
+section[data-tone="dark"] + section[data-tone="dark"] > .seam .seam-shadow,
+section[data-tone="light"] + section[data-tone="light"] > .seam .seam-shadow,
+section[data-tone="stone"] + section[data-tone="stone"] > .seam .seam-shadow {
+  display: none;
+}
+/* Koyu zeminde desenin gölgesi görünmez; açık zeminde şerit biraz daha belirgin */
+[data-tone="dark"] .seam-band-wrap { filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.5)); }
+[data-tone="dark"] .seam-band { opacity: 0.5; }
+
+/* Koyu bölüm açık bölümün altına geliyorsa gölge yukarı, açık bölümün üzerine düşer:
+   siyah her zaman beyazın üstüne konmuş gibi görünür. */
+section:is([data-tone="light"], [data-tone="stone"]) + section[data-tone="dark"] > .seam .seam-shadow {
+  inset: auto 0 100% 0;
+  height: 52px;
+  background: linear-gradient(
+    to top,
+    rgba(8, 9, 9, 0.34) 0%,
+    rgba(8, 9, 9, 0.16) 35%,
+    rgba(8, 9, 9, 0.05) 70%,
+    transparent 100%
+  );
+}
+
+/* Bölüm arka plan motifleri (public/brand/sections, currentcolor sürümü).
+   Motif, metnin boş bıraktığı alana (yan + dikey hizalama) yerleşir, tamamlayıcı durur.
+   Dış katman yumuşak elips fade + gölge verir, ::before SVG maskesiyle motifi çizer. */
+.sec-art {
+  --ax: 100%; --ay: 50%;
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: 56px;
+  bottom: 0;
+  width: min(80%, 1120px);
+  opacity: var(--art-o, 0.16);
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.5)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+  -webkit-mask-image: radial-gradient(ellipse var(--ew, 64%) var(--eh, 62%) at var(--ax) var(--ay), #000 32%, rgba(0, 0, 0, 0.55) 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse var(--ew, 64%) var(--eh, 62%) at var(--ax) var(--ay), #000 32%, rgba(0, 0, 0, 0.55) 60%, transparent 100%);
+}
+.sec-art::before {
+  content: "";
+  position: absolute;
+  inset: -2% 0;
+  background-color: var(--ink);
+  -webkit-mask: var(--art) no-repeat var(--ax) var(--ay) / contain;
+  mask: var(--art) no-repeat var(--ax) var(--ay) / contain;
+}
+.sec-art-right { right: 0; --ax: 70%; }
+.sec-art-left { left: 0; --ax: 30%; }
+.sec-art-center { left: 0; right: 0; margin-inline: auto; --ax: 50%; width: min(100%, 1180px); }
+/* iki sütunlu metnin ortasındaki boşluktan geçen dikey motif */
+.sec-art-gutter { left: 46%; --ax: 50%; width: min(30%, 420px); transform: translateX(-50%); top: 40px; }
+.sec-art-left.sec-art-flip { --ax: 100%; transform: scaleX(-1); }
+.sec-art-big.sec-art-left { left: -4%; right: auto; --ax: 22%; }
+.sec-art-big.sec-art-left.sec-art-flip { --ax: 100%; }
+.sec-art-right.sec-art-flip { --ax: 30%; transform: scaleX(-1); }
+.sec-v-top { --ay: 12%; }
+.sec-v-bottom { --ay: 88%; }
+/* büyük: motifi bölümü kaplayacak kadar büyütür; kesik tuval kenarları bölümün dışında kalır, görünür fade elips maskesinden gelir */
+.sec-art-big { top: 0; bottom: -8%; right: -4%; width: min(112%, 1700px); --ax: 78%; --ay: 38%; --ew: 82%; --eh: 80%; }
+.sec-art-big::before { inset: -14% -10%; }
+/* fill: bölümün tüm yüksekliğini kaplayan, kesintisiz tekrar eden karo; üst/alt/sol kenarlarda fade */
+.sec-art-fill {
+  top: 0; bottom: 0; left: 0; right: 0; width: auto; margin: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(to right, transparent 8%, rgba(0,0,0,.55) 38%, #000 72%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(to right, transparent 8%, rgba(0,0,0,.55) 38%, #000 72%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.sec-art-fill::before { inset: 0; -webkit-mask: var(--art) repeat center top / var(--fs, 560px) auto; mask: var(--art) repeat center top / var(--fs, 560px) auto; }
+@media (max-width: 767px) {
+  .sec-art-fill { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%); }
+  .sec-art-fill::before { -webkit-mask-size: 320px auto; mask-size: 320px auto; }
+}
+.sec-art-fill.sec-art-vignette {
+  -webkit-mask-image: radial-gradient(ellipse 68% 78% at 50% 50%, #000 28%, rgba(0,0,0,.55) 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 68% 78% at 50% 50%, #000 28%, rgba(0,0,0,.55) 55%, transparent 100%);
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+}
+.sec-art-compact { bottom: auto; height: 440px; top: 36px; width: min(58%, 780px); --ax: 92%; --ay: 8%; }
+@media (max-width: 767px) {
+  .sec-art {
+    width: 100%;
+    top: 64px;
+    bottom: 8px;
+    opacity: calc(var(--art-o, 0.16) * 0.7);
+    --ax: 50%; --ay: 50%;
+  }
+  .sec-art::before { inset: 0; }
+  .sec-art-big { width: 130%; right: -15%; bottom: 0; --ew: 70%; --eh: 66%; }
+  .sec-art-big::before { inset: -6% 0; }
+  .sec-art-compact { height: 240px; top: 0; width: 100%; --ax: 50%; --ay: 30%; }
+  .sec-art-gutter { left: 0; width: 100%; transform: none; }
+}
+
+/* Altı sütun illüstrasyonu (160×388), tek renk maske */
+.pillar-art {
+  aspect-ratio: 160 / 388;
+  background-color: var(--ink);
+  -webkit-mask: var(--pillar) center / contain no-repeat;
+  mask: var(--pillar) center / contain no-repeat;
+}
+
+/* Faaliyet kolu grup başlıklarının altındaki boş sütun motifi */
+.grp-art {
+  position: absolute;
+  left: 0;
+  right: 0.75rem;
+  top: 5.5rem;
+  bottom: 0;
+  pointer-events: none;
+  background-color: var(--ink);
+  opacity: var(--o, 0.16);
+  -webkit-mask: var(--art) var(--rep, no-repeat) var(--px, center) center / var(--sz, contain), radial-gradient(ellipse 72% 72% at 45% 50%, #000 35%, transparent 100%);
+  mask: var(--art) var(--rep, no-repeat) var(--px, center) center / var(--sz, contain), radial-gradient(ellipse 72% 72% at 45% 50%, #000 35%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* ===== Mobil: bölüm arka plan motifleri (tek, nihai kural seti) =====
+   Masaüstü yerleşimi (yan/dikey/gutter/compact/big) mobilde yerine sabit, küçük bir kutu kullanır:
+   dikey hizaya (v) göre üstte / ortada / altta, yana (side) göre kenara taşarak durur. */
+@media (max-width: 767px) {
+  main .sec-art.sec-art {
+    top: auto; bottom: auto; left: auto; right: auto;
+    margin: 0;
+    transform: none;
+    width: min(92%, 440px);
+    height: 320px;
+    opacity: calc(var(--art-o, 0.16) * 0.9);
+    --ax: 50%; --ay: 50%;
+    -webkit-mask-image: radial-gradient(ellipse 76% 72% at 50% 50%, #000 40%, rgba(0, 0, 0, 0.55) 68%, transparent 100%);
+    mask-image: radial-gradient(ellipse 76% 72% at 50% 50%, #000 40%, rgba(0, 0, 0, 0.55) 68%, transparent 100%);
+    -webkit-mask-composite: source-over;
+    mask-composite: add;
+  }
+  main .sec-art.sec-art::before { inset: 0; -webkit-mask-position: center; mask-position: center; }
+  /* mobil: motif gerçek bir arka plan; bölümün tamamını kaplar, üst/alt kenarda yumuşakça söner */
+  main .sec-art.sec-art {
+    inset: 0; width: 100%; height: auto; margin: 0;
+    filter: none;
+    opacity: calc(var(--art-o, 0.16) * 0.75);
+    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 50%, #000 35%, rgba(0,0,0,.5) 65%, transparent 100%);
+    mask-image: radial-gradient(ellipse 90% 60% at 50% 50%, #000 35%, rgba(0,0,0,.5) 65%, transparent 100%);
+  }
+  main .sec-art.m-cover { -webkit-mask-image: radial-gradient(ellipse 100% 42% at 50% 50%, #000 30%, rgba(0,0,0,.5) 62%, transparent 100%); mask-image: radial-gradient(ellipse 100% 42% at 50% 50%, #000 30%, rgba(0,0,0,.5) 62%, transparent 100%); }
+  main .sec-art.sec-art::before {
+    inset: 0;
+    -webkit-mask: var(--art) no-repeat center center / 110% auto;
+    mask: var(--art) no-repeat center center / 110% auto;
+  }
+  main .sec-art.m-cover::before { -webkit-mask-size: 190% auto; mask-size: 190% auto; }
+  main .sec-art.m-hide { display: none; }
+}

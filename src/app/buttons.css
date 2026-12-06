@@ -1,0 +1,43 @@
+/* Phronarch / Manuscript button system V2 — texture-free base */
+[data-tone] { --phr-ink:#171919; --phr-graphite:#424747; --phr-mid:#818780; --phr-stone:#C3C5BC; --phr-light:#ECECE4; --phr-red:#94443A; --phr-fg:var(--phr-ink); --phr-border:var(--phr-graphite); --phr-paper:var(--phr-light); --phr-ornament:var(--phr-graphite); --phr-focus:var(--phr-red); --phr-hover:#C3C5BC; }
+[data-tone="dark"] { --phr-fg:#ECECE4; --phr-border:#C3C5BC; --phr-ornament:#C3C5BC; --phr-focus:#ECECE4; --phr-hover:#424747; }
+.phr-btn { --btn-pad:24px; --btn-height:52px; position:relative; isolation:isolate; display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:var(--btn-height); max-width:100%; box-sizing:border-box; padding:10px var(--btn-pad); border:1px solid var(--phr-border); border-radius:2px; background:transparent; color:var(--phr-fg); font-family:var(--font-display),Cinzel,Georgia,serif; font-size:.875rem; font-weight:600; line-height:1.4; letter-spacing:.045em; text-decoration:none; text-align:center; cursor:pointer; vertical-align:middle; transition:background-color 180ms,color 180ms,transform 180ms,box-shadow 180ms; -webkit-tap-highlight-color:transparent; }
+.phr-btn:hover:not(:disabled):not([aria-disabled="true"]) {background-color:var(--phr-hover);}
+.phr-btn:focus-visible {outline:2px solid var(--phr-focus); outline-offset:5px;}
+.phr-btn:active:not(:disabled):not([aria-disabled="true"]) {transform:translateY(1px);}
+.phr-btn:disabled,.phr-btn[aria-disabled="true"] {opacity:.5;cursor:not-allowed;}
+.phr-btn__label {position:relative; z-index:1; overflow-wrap:anywhere; min-width:0;}
+.phr-icon {flex:none;width:20px;height:20px;background-color:currentColor;mask:var(--icon) center/contain no-repeat;-webkit-mask:var(--icon) center/contain no-repeat;}
+.phr-icon--arrow {--icon:url('/brand/butonlar/assets/ok.svg');}
+.phr-icon--olive {--icon:url('/brand/butonlar/assets/zeytin-dali.svg');width:25px;height:34px;}
+.phr-icon--book {--icon:url('/brand/butonlar/assets/kitap.svg');}
+.phr-icon--community {--icon:url('/brand/butonlar/assets/topluluk.svg');}
+.phr-icon--cubes {--icon:url('/brand/butonlar/assets/kupler.svg');}
+.phr-icon--external {--icon:url('/brand/butonlar/assets/dis-link.svg');}
+.phr-icon--column {--icon:url('/brand/butonlar/assets/iyon-sutun.svg');height:28px;}
+/* Paper shape, without texture images. Optional background image is supplied by existing site asset only. */
+.phr-btn--manuscript {border:0;color:var(--phr-ink);background:none;}
+.phr-btn--manuscript::before,.phr-btn--manuscript::after {content:"";position:absolute;inset:0;z-index:-2;background:var(--phr-graphite);clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);}
+.phr-btn--manuscript::after {inset:1px;z-index:-1;background-color:var(--phr-paper);background-image:var(--phr-paper-image,none);background-size:cover;transition:background-color 180ms;}
+.phr-btn--manuscript:hover:not(:disabled):not([aria-disabled="true"]) {background:none;}
+.phr-btn--manuscript:hover:not(:disabled):not([aria-disabled="true"])::after {background-color:#C3C5BC;}
+/* Fine corner engravings on a stone plaque */
+.phr-btn--stone {padding-inline:30px;}
+.phr-corner {position:absolute;pointer-events:none;width:15px;height:15px;background:var(--phr-ornament);mask:url('/brand/butonlar/assets/maiandros-kose.svg') center/contain no-repeat;-webkit-mask:url('/brand/butonlar/assets/maiandros-kose.svg') center/contain no-repeat;}
+.phr-corner--tl {top:3px;left:3px;}.phr-corner--tr {top:3px;right:3px;transform:rotate(90deg);}.phr-corner--br {bottom:3px;right:3px;transform:rotate(180deg);}.phr-corner--bl {bottom:3px;left:3px;transform:rotate(270deg);}
+/* Greek-key bars: a narrow trim, not a full surface pattern. */
+.phr-btn--maiandros {padding-block:15px;}
+.phr-btn--maiandros::before,.phr-btn--maiandros::after {content:"";position:absolute;left:4px;right:4px;height:7px;pointer-events:none;background:var(--phr-ornament);mask:url('/brand/butonlar/assets/maiandros-bordur.svg') left center/28px 7px repeat-x;-webkit-mask:url('/brand/butonlar/assets/maiandros-bordur.svg') left center/28px 7px repeat-x;opacity:.85;}
+.phr-btn--maiandros::before {top:3px;}.phr-btn--maiandros::after {bottom:3px;transform:rotate(180deg);}
+/* Wax seal is a separate SVG, not text or a raster image. */
+.phr-btn--seal {border:0;min-height:64px;padding:12px 28px 12px 70px;background:transparent;color:var(--phr-ink);text-align:left;}
+.phr-btn--seal::before,.phr-btn--seal::after {content:"";position:absolute;inset:9px 0 9px 20px;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,0 100%);background:var(--phr-graphite);z-index:-2;}
+.phr-btn--seal::after {inset:10px 1px 10px 21px;background-color:var(--phr-paper);background-image:var(--phr-paper-image,none);background-size:cover;z-index:-1;transition:background-color 180ms;}
+.phr-btn--seal .phr-seal {position:absolute;width:72px;height:72px;left:-2px;top:50%;transform:translateY(-50%);pointer-events:none;filter:drop-shadow(0 2px 2px #17191944);transition:transform 180ms;}
+.phr-btn--seal:hover:not(:disabled):not([aria-disabled="true"]) {background:none;}.phr-btn--seal:hover:not(:disabled):not([aria-disabled="true"])::after {background-color:#C3C5BC;}.phr-btn--seal:hover:not(:disabled):not([aria-disabled="true"]) .phr-seal {transform:translateY(-50%) rotate(-3deg);}
+.phr-btn--mosaic {padding-right:84px;}.phr-btn--mosaic::after {content:"";position:absolute;right:2px;bottom:2px;width:76px;height:42.75px;background:var(--phr-ornament);mask:url('/brand/butonlar/assets/mozaik-yelpaze.svg') center/contain no-repeat;-webkit-mask:url('/brand/butonlar/assets/mozaik-yelpaze.svg') center/contain no-repeat;opacity:.42;pointer-events:none;}
+.phr-btn--text {border:0;min-height:44px;padding:6px 0;letter-spacing:0;font-family:var(--font-body),Georgia,serif;}.phr-btn--text .phr-btn__label {border-bottom:1px solid currentColor;}.phr-btn--text:hover:not(:disabled):not([aria-disabled="true"]) {background:transparent;color:var(--phr-focus);}
+.phr-btn--icon {min-width:48px;min-height:48px;padding:10px;}
+.phr-btn--compact {--btn-height:44px;--btn-pad:16px;font-size:.75rem;}.phr-btn--large {--btn-height:60px;--btn-pad:30px;font-size:.95rem;}
+@media(max-width:480px){.phr-btn {--btn-pad:15px;font-size:.8rem;gap:8px;}.phr-btn--stone{padding-inline:25px;}.phr-btn--seal{padding-left:62px;padding-right:20px;}.phr-btn--seal .phr-seal{width:64px;height:64px;}.phr-btn--mosaic{padding-right:70px;}.phr-btn--mosaic::after{width:62px;height:34.9px;}}
+@media(prefers-reduced-motion:reduce){.phr-btn,.phr-btn::after,.phr-btn .phr-seal{transition:none!important;}.phr-btn:active{transform:none;}}

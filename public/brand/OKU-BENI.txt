@@ -1,0 +1,11 @@
+PHRONARCH — SVG varlık paketi
+
+01_Logolar: yatay, dikey, bağımsız Phi, Maiandros çerçeveli; açık/koyu ve şeffaf seçenekler.
+02_Desenler: Maiandros şeritleri, altıgen modüller, tekrar karosu, mozaik yüzeyler ve Dor sütunu.
+03_Kurumsal_Kullanim: logo yerleşimleri, avatar, favicon, sunum kapağı.
+04_Sosyal_Medya: 1080×1350, 1080×1080, 1080×1920, 1920×1080; üç çerçeve yönü, iki zemin.
+
+Palet: #171919 #424747 #818780 #C3C5BC #ECECE4 #94443A.
+Logo, onaylanan raster görselden kontur vektörleştirmesiyle türetildi; gerçek Cinzel fontunun birebir harf çizimleri değildir. Harfler path olduğundan font kurulumu gerekmez. Son optik kerning ve tescil öncesi özgünlük kontrolü önerilir.
+Desenler referansa dayanan temiz geometrik yeniden çizimlerdir; raster doku içermez. Tekrar karosunu CSS background-image veya desen dolgusu olarak kullanabilirsiniz. Figma'da içe aktardıktan sonra taşan desen gruplarını frame ile clip edin.
+Sosyal şablonlar boş içerik alanlarıdır; metinler Cinzel (başlık) ve GFS Neohellenic (gövde) ile eklenmelidir.

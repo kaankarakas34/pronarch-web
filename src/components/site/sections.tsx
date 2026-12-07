@@ -82,12 +82,15 @@ function GroupArt({ group }: { group: string }) {
   );
 }
 
-export function BranchGrid() {
+export type BranchPart = "scientia" | "creatio" | "communitas" | "vizyon";
+
+/** only verilirse yalnız o grup çizilir (ana sayfada her grup ayrı ekrandır). */
+export function BranchGrid({ only }: { only?: BranchPart } = {}) {
   const active = (["scientia", "creatio", "communitas"] as const).map((g) => ({
     key: g,
     ...groups[g],
     items: branches.filter((b) => b.group === g),
-  }));
+  })).filter((g) => !only || g.key === only);
   const vision = branches.filter((b) => b.group === "vizyon");
   return (
     <div className="space-y-16">
@@ -107,7 +110,8 @@ export function BranchGrid() {
           </div>
         </div>
       ))}
-      <div className="grid gap-8 border-t border-line pt-16 lg:grid-cols-12">
+      {(!only || only === "vizyon") && (
+      <div className={`grid gap-8 lg:grid-cols-12 ${only ? "" : "border-t border-line pt-16"}`}>
         <div className="lg:col-span-3">
           <p className="font-display text-2xl">{groups.vizyon.title}</p>
           <p className="mt-1 text-ink-2">{groups.vizyon.sub}</p>
@@ -123,6 +127,7 @@ export function BranchGrid() {
           </div>
         </div>
       </div>
+      )}
     </div>
   );
 }

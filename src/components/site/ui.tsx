@@ -47,7 +47,7 @@ export function Section({
   children,
   className = "",
   pad = "pb-24 pt-14 md:pb-32 md:pt-16",
-  seam = true,
+  seam = false,
   art,
 }: {
   id?: string;
@@ -62,7 +62,7 @@ export function Section({
     <section id={id} data-tone={tone} className={`relative isolate overflow-x-clip ${className}`}>
       {art && <SectionArt {...art} />}
       {seam && <Seam />}
-      <div className={`mx-auto max-w-7xl px-6 ${pad}`}>{children}</div>
+      <div className={`sec-body mx-auto max-w-7xl px-6 ${pad}`}>{children}</div>
     </section>
   );
 }

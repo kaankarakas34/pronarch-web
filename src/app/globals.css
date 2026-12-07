@@ -395,3 +395,23 @@ section:is([data-tone="light"], [data-tone="stone"]) + section[data-tone="dark"]
   main .sec-art.m-cover::before { -webkit-mask-size: 190% auto; mask-size: 190% auto; }
   main .sec-art.m-hide { display: none; }
 }
+
+/* ===== Ana sayfa: bölüm bölüm kaydırma (components/site/scroll-snap.tsx) ===== */
+html.snap-home { scroll-snap-type: y mandatory; scroll-padding-top: var(--hdr, 4rem); }
+html.snap-home main > section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-height: calc(100svh - var(--hdr, 4rem));
+  display: flex;
+  flex-direction: column;
+}
+html.snap-home main > section > .sec-body { width: 100%; margin-block: auto; }
+/* hero kendi min-yüksekliğini header'a göre alır */
+html.snap-home main > section > .sec-body[class*="min-h-"] { min-height: calc(100svh - var(--hdr, 4rem)); justify-content: center; padding-block: 1rem; }
+html.snap-home main > section[class*="min-h-"] { min-height: calc(100svh - var(--hdr, 4rem)); }
+html.snap-home body > footer { scroll-snap-align: end; }
+@media (min-width: 1024px) {
+  html.snap-home main > section > .sec-body { padding-block: 1.5rem 2rem; }
+  /* sütun çizimleri ekran boyuna göre kısalır, yazılar küçülmek zorunda kalmaz */
+  html.snap-home .pillar-art { max-width: min(170px, 13svh); }
+}

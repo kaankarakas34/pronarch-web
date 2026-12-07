@@ -18,7 +18,7 @@ export function Hero() {
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ opacity: 0.11, WebkitMaskImage: fade, maskImage: fade }}>
         <Mask src={HEX} tile="260px auto" className="absolute inset-0" />
       </div>
-      <div className={`relative mx-auto flex max-w-4xl flex-col items-center justify-center px-6 py-16 text-center ${BAND}`}>
+      <div className={`sec-body relative mx-auto flex max-w-4xl flex-col items-center justify-center px-6 py-16 text-center ${BAND}`}>
         <Mask src="/brand/logo/phi-amblem_acik.svg" className="mb-10 h-[clamp(130px,24svh,230px)] w-[clamp(130px,24svh,230px)]" />
         <p className="mb-6 text-sm font-bold uppercase tracking-[0.22em] text-ink-2">{tagline.umbrella}</p>
         <h1 className="whitespace-nowrap text-[clamp(1.15rem,5.6vw,4.6rem)]">Üstün Nitelikli İnsan Gücü</h1>

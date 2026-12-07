@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ButtonLink, Eyebrow, H2, Prose, Reveal, Section } from "@/components/site/ui";
 import { Hero } from "@/components/site/hero";
+import { ScrollSnap } from "@/components/site/scroll-snap";
 import { BranchGrid, PrincipleList, SectionHead, SixPillars } from "@/components/site/sections";
 import {
   centerStatement,
@@ -21,11 +22,13 @@ import {
 export default function Home() {
   return (
     <>
+      <ScrollSnap />
+
       {/* 1. Hero */}
       <Hero />
 
       {/* 2. Phronarch nedir? */}
-      <Section id="nedir" art={{ name: "02-alti-yaprakli-rozet", side: "left", v: "bottom", opacity: 0.14 }} tone="light">
+      <Section id="nedir" seam art={{ name: "02-alti-yaprakli-rozet", side: "left", v: "bottom", opacity: 0.14 }} tone="light">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Reveal>
@@ -136,15 +139,20 @@ export default function Home() {
       </Section>
 
       {/* 7. Ekosistem */}
-      <Section id="ekosistem" tone="light">
+      <Section id="ekosistem" seam tone="light">
         <SectionHead
           eyebrow="Ekosistem"
           no="06"
           title="Phronarch'ın faaliyet kolları."
           lead="Eğitim, araştırma, girişimcilik, teknoloji, medya ve topluluk; hepsi aynı insan anlayışından beslenir."
         />
-        <BranchGrid />
+        <BranchGrid only="scientia" />
       </Section>
+      {(["creatio", "communitas", "vizyon"] as const).map((part) => (
+        <Section key={part} id={`ekosistem-${part}`} tone="light" seam={false}>
+          <BranchGrid only={part} />
+        </Section>
+      ))}
 
       {/* 8. Kültür */}
       <Section id="kultur" art={{ name: "11-attika-amfora-merkez", side: "center", v: "center", opacity: 0.09 }} tone="dark">

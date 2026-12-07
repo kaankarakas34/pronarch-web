@@ -23,7 +23,6 @@ const MEGA_ART = [
 ];
 const MEGA_FADE = "radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, rgba(0,0,0,.55) 62%, transparent 100%)";
 
-const BAND = `url("/brand/desen/maiandros-serit_acik.svg") repeat-x center / auto 100%`;
 
 /** Giriş: Phi mühür ikonu + yazı, tek bir kontrol. */
 function Login({ className = "" }: { className?: string }) {
@@ -91,12 +90,29 @@ export function Header() {
       className="sticky top-0 z-50 border-b border-line bg-[var(--surface)]"
       onMouseLeave={() => setOpen(null)}
     >
-      {/* Üst katman: logo + giriş */}
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6">
+      {/* Tek satır: logo, ortada menü, giriş */}
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-6">
         <Link href="/" aria-label="Phronarch — ana sayfa" className="shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/logo/yatay-logo_acik.svg" alt="Phronarch" width={200} height={32} className="h-8 w-auto" />
         </Link>
+        <nav aria-label="Ana menü" className="hidden h-full items-center justify-center lg:flex xl:gap-2">
+          {nav.map((g, i) => (
+            <div key={g.label} className="flex h-full items-center" onMouseEnter={() => setOpen(i)}>
+              <button
+                type="button"
+                aria-expanded={open === i}
+                aria-controls={`mega-${i}`}
+                onClick={() => setOpen(open === i ? null : i)}
+                className={`relative inline-flex h-full items-center gap-1.5 whitespace-nowrap px-2 font-display text-[0.72rem] uppercase tracking-[0.1em] transition-colors hover:text-stone-light xl:px-3 xl:text-[0.8rem] xl:tracking-[0.16em] ${open === i ? "text-stone-light" : ""}`}
+              >
+                {g.label}
+                <Chevron open={open === i} />
+                <span aria-hidden="true" className={`absolute inset-x-2 bottom-3 h-px bg-pella transition-opacity xl:inset-x-3 ${open === i ? "opacity-100" : "opacity-0"}`} />
+              </button>
+            </div>
+          ))}
+        </nav>
         <div className="flex items-center gap-4">
           <Login />
           <button
@@ -112,30 +128,6 @@ export function Header() {
             </svg>
           </button>
         </div>
-      </div>
-
-      {/* Maiandros şeridi */}
-      <div aria-hidden="true" className="hidden h-2.5 w-full opacity-70 lg:block" style={{ backgroundColor: "var(--ink)", WebkitMask: BAND, mask: BAND }} />
-
-      {/* Alt katman: menü */}
-      <div className="hidden border-t border-line lg:block">
-        <nav aria-label="Ana menü" className="mx-auto flex max-w-7xl items-center justify-center gap-3 px-6">
-          {nav.map((g, i) => (
-            <div key={g.label} onMouseEnter={() => setOpen(i)}>
-              <button
-                type="button"
-                aria-expanded={open === i}
-                aria-controls={`mega-${i}`}
-                onClick={() => setOpen(open === i ? null : i)}
-                className={`relative inline-flex items-center gap-2 px-4 py-3 font-display text-[0.8rem] uppercase tracking-[0.2em] transition-colors hover:text-stone-light ${open === i ? "text-stone-light" : ""}`}
-              >
-                {g.label}
-                <Chevron open={open === i} />
-                <span aria-hidden="true" className={`absolute inset-x-4 bottom-1 h-px bg-pella transition-opacity ${open === i ? "opacity-100" : "opacity-0"}`} />
-              </button>
-            </div>
-          ))}
-        </nav>
       </div>
 
       {/* Masaüstü mega menü */}
